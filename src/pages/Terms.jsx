@@ -1,3 +1,4 @@
+import IllustratedHero from '../components/IllustratedHero';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
@@ -18,14 +19,7 @@ const Terms = () => {
           <Link to="/privacy">Privacy</Link>
           <Link to="/terms" className="active">Terms</Link>
         </div>
-        <h1>
-          <span style={{ fontFamily: "'Outfit', sans-serif" }}>
-            <span style={{ color: '#8b5cf6', fontWeight: '500' }}>Circle</span>
-            <span style={{ color: '#1a1a1a', fontWeight: '600' }}>Ind</span>
-          </span>
-          {' '}— Terms of Service
-        </h1>
-
+        <IllustratedHero title="Terms of Service" scene="stories" compact />
 
         <h2>1. Acceptance of Terms</h2>
         <p>By downloading, installing, or using the CircleInd mobile application ("<strong>App</strong>", "<strong>Service</strong>"), you agree to be bound by these Terms of Service ("<strong>Terms</strong>"). If you do not agree, you must stop using the App immediately.</p>

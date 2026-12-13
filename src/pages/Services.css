@@ -266,3 +266,29 @@
     height: 48px;
   }
 }
+
+/* The CircleInd mascot carries each service, with quiet surrounding typography. */
+.services-page .feature-split-section { gap: 64px; margin-bottom: 96px; scroll-margin-top: 96px; }
+.service-illustration { flex: 1; min-width: 0; max-width: 480px; }
+.services-page .feature-text-content h2 { font-family: 'Outfit', sans-serif; font-weight: 600; color: #30283f; letter-spacing: -0.04em; }
+.services-page .feature-text-content p { color: #696477; font-size: 16px; line-height: 1.8; margin-bottom: 24px; }
+.service-booking-steps { margin: 0 0 28px; padding: 0; list-style: none; counter-reset: booking; }
+.service-booking-steps li { counter-increment: booking; position: relative; padding: 12px 0 12px 44px; border-top: 1px solid #ece9f1; }
+.service-booking-steps li::before { content: counter(booking); position: absolute; left: 0; top: 14px; background: #f0e9fc; color: #6d28d9; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; }
+.service-booking-steps strong { display: block; font-size: 15px; color: #30283f; }
+.service-booking-steps span { display: block; font-size: 14px; color: #696477; line-height: 1.7; }
+.services-page .services-cta-btn { background: #6d28d9; border: 0; color: #fff; border-radius: 12px; box-shadow: none; transform: none; min-height: 48px; padding: 12px 22px; font-size: 14px; font-weight: 600; }
+.services-page .services-cta-btn:hover { background: #5b21b6; transform: translateY(-2px); }
+.services-page .services-cta-btn:focus-visible { outline: 2px solid #6d28d9; outline-offset: 4px; }
+.services-page .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+@media (max-width: 992px) {
+  .services-page .feature-split-section, .services-page .feature-split-section.reverse { flex-direction: column-reverse; gap: 16px; text-align: left; margin-bottom: 64px; }
+  .service-illustration { width: min(100%, 340px); flex: none; }
+  .services-page .feature-text-content { width: 100%; max-width: 600px; }
+  .services-page .feature-text-content h2 { font-size: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .services-page .services-cta-btn:hover { transform: none; } }
+.service-details { margin: 0 0 24px; padding: 0; }
+.service-details li { padding: 12px 0; border-top: 1px solid #ece9f1; }
+.service-details strong { display: block; color: #30283f; font-size: 15px; }
+.service-details span { display: block; color: #696477; font-size: 14px; line-height: 1.7; }

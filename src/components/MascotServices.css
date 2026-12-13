@@ -1,0 +1,29 @@
+.mascot-services { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 80px 0 96px; }
+.mascot-services-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 40px; }
+.mascot-services-heading h2 { font-family: 'Outfit', sans-serif; color: #30283f; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.04em; max-width: 650px; margin-bottom: 16px; }
+.mascot-services-heading p { color: #696477; font-size: 16px; line-height: 1.8; max-width: 600px; }
+.mascot-services-all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #6d28d9; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.mascot-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.mascot-service-card { display: flex; flex-direction: column; padding: 20px 24px 28px; border: 1px solid #ebe7f1; border-radius: 20px; background: #f8f6fc; transition: transform 180ms, border-color 180ms; }
+.mascot-service-card:hover { transform: translateY(-2px); border-color: #cfc0e8; }
+.mascot-service-card:active { transform: translateY(0); }
+.mascot-service-card > .brand-illustration { width: min(100%, 280px); margin: 0 auto 12px; }
+.mascot-service-copy { display: flex; flex-direction: column; flex: 1; }
+.mascot-service-copy h3 { font-family: 'Outfit', sans-serif; font-size: 23px; font-weight: 600; color: #30283f; line-height: 1.25; margin: 0 0 12px; }
+.mascot-service-copy p { color: #696477; font-size: 15px; line-height: 1.8; margin: 0 0 24px; }
+.mascot-service-copy > span { display: inline-flex; align-items: center; gap: 8px; color: #6d28d9; font-weight: 600; font-size: 14px; margin-top: auto; min-height: 44px; }
+.mascot-services a:focus-visible { outline: 2px solid #6d28d9; outline-offset: 4px; }
+@media (max-width: 767px) {
+  .mascot-services { width: calc(100% - 32px); padding: 56px 0 64px; }
+  .mascot-services-heading { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+  .mascot-service-grid { grid-template-columns: 1fr; gap: 20px; }
+  .mascot-service-card { padding: 16px 24px 24px; }
+  .mascot-service-card > .brand-illustration { width: min(100%, 240px); }
+}
+@media (prefers-reduced-motion: reduce) { .mascot-service-card { transition: none; } .mascot-service-card:hover { transform: none; } }
+.mascot-booking-note { display: flex; align-items: center; gap: 24px; margin-top: 40px; padding-top: 24px; border-top: 1px solid #ebe7f1; }
+.mascot-booking-note > .brand-illustration { width: 128px; }
+.mascot-booking-note > div { flex: 1; }
+.mascot-booking-note h3 { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 600; color: #30283f; margin-bottom: 8px; }
+.mascot-booking-note p { color: #696477; font-size: 15px; line-height: 1.8; }
+@media (max-width: 767px) { .mascot-booking-note { flex-wrap: wrap; gap: 16px; } .mascot-booking-note > .brand-illustration { width: 100px; } .mascot-booking-note .mascot-services-all { width: 100%; } }

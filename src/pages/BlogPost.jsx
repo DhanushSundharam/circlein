@@ -1,3 +1,4 @@
+import BrandIllustration from '../components/BrandIllustration';
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { blogs } from '../data/blogs';
@@ -12,16 +13,6 @@ const BlogPost = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     
-    if (blog) {
-      document.title = `${blog.title} | CircleInd Blog`;
-      let metaDesc = document.querySelector('meta[name="description"]');
-      if (!metaDesc) {
-        metaDesc = document.createElement('meta');
-        metaDesc.name = "description";
-        document.head.appendChild(metaDesc);
-      }
-      metaDesc.content = blog.summary;
-    }
   }, [blog]);
 
   if (!blog) {
@@ -31,12 +22,13 @@ const BlogPost = () => {
   return (
     <article className="blog-post-page">
       <div className="blog-post-header">
+        <BrandIllustration scene="stories" className="brand-art-inline" />
         <div className="blog-post-meta">
           <span>{blog.date}</span>
           <span className="dot-divider">•</span>
           <span>{blog.category}</span>
           <span className="dot-divider">•</span>
-          <span>Publication</span>
+          <span>By CircleInd</span>
         </div>
         <h1 className="blog-post-title">{blog.title}</h1>
         

@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
 
   build: {
@@ -15,7 +15,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         // Manual chunk splitting — improves caching by separating vendor libs
-        manualChunks: {
+        manualChunks: isSsrBuild ? undefined : {
           // React core — never changes, long cache
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
           // Leaflet map — large, split separately
@@ -25,7 +25,7 @@ export default defineConfig({
         },
         // Predictable asset file names for CDN caching
         chunkFileNames: 'assets/js/[name]-[hash].js',
-        entryFileNames: 'assets/js/[name]-[hash].js',
+        entryFileNames: isSsrBuild ? '[name].js' : 'assets/js/[name]-[hash].js',
         assetFileNames: 'assets/[ext]/[name]-[hash].[ext]',
       },
     },
@@ -35,4 +35,4 @@ export default defineConfig({
   optimizeDeps: {
     include: ['react', 'react-dom', 'react-router-dom', 'leaflet', 'react-leaflet', 'lucide-react'],
   },
-})
+}))

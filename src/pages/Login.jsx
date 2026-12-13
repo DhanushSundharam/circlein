@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MOCK_USERS } from '../services/mockData';
 import './Login.css';
+import BrandIllustration from '../components/BrandIllustration';
 
 const Login = ({ setUser }) => {
   const [role, setRole] = useState('customer');
@@ -20,7 +21,8 @@ const Login = ({ setUser }) => {
   return (
     <div className="login-container">
       <div className="glass-card login-card">
-        <h2>Welcome to Circlein</h2>
+        <BrandIllustration scene="trust" className="login-mascot" />
+        <h2>Welcome to CircleInd</h2>
         <p className="subtitle">Sign in to book or drive</p>
         
         <form onSubmit={handleLogin} className="login-form">

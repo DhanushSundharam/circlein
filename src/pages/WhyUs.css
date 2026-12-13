@@ -248,3 +248,14 @@
   .wu-list-desc { text-align: center; }
   .wu-list-arrow { display: none; }
 }
+
+.why-us-page { background: #fff; }
+.why-us-page .reveal-up { opacity: 1; transform: none; transition: none; }
+
+.why-us-page .wu-feature { margin-bottom: 96px; }
+.why-us-page .wu-feature-text h2 { font-family: 'Outfit', sans-serif; font-weight: 600; color: #30283f; font-size: clamp(2rem, 3.5vw, 3.25rem); letter-spacing: -0.04em; }
+.why-us-page .wu-feature-text p { font-size: 16px; line-height: 1.8; color: #696477; }
+.why-us-page .wu-feature-img { max-width: 480px; }
+.why-us-page .wu-link { min-height: 44px; color: #6d28d9; border-color: #d5c8eb; }
+.why-us-page .wu-link:focus-visible { outline: 2px solid #6d28d9; outline-offset: 4px; }
+@media (max-width: 767px) { .why-us-page .wu-feature { margin-bottom: 64px; gap: 24px; } .why-us-page .wu-feature-img { width: 100%; max-width: 340px; } }

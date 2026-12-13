@@ -1,3 +1,4 @@
+import IllustratedHero from '../components/IllustratedHero';
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { blogs } from '../data/blogs';
@@ -17,16 +18,6 @@ const BlogList = () => {
   const sortRef = useRef(null);
 
   useEffect(() => {
-    // SEO
-    document.title = "CircleInd Blog | Updates, Research & Driver Trust";
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.name = "description";
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.content = "Read the latest news, updates, and research from CircleInd. Learn how we hire professional drivers, improve safety, and build trust in Gobichettipalayam.";
-
     const handleClickOutside = (event) => {
       if (filterRef.current && !filterRef.current.contains(event.target)) setIsFilterOpen(false);
       if (sortRef.current && !sortRef.current.contains(event.target)) setIsSortOpen(false);
@@ -50,9 +41,9 @@ const BlogList = () => {
   return (
     <div className="blog-index-page">
       <div className="blog-container">
-        <header className="blog-index-header">
-          <h1>Blog</h1>
-        </header>
+        <IllustratedHero title="Notes from the journey."
+          description="Stories, updates, and ideas from the people building CircleInd."
+          scene="stories" />
         
         <div className="blog-controls-wrapper">
           <div className="blog-tabs"></div>

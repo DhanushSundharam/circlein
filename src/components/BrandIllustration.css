@@ -1,0 +1,9 @@
+.brand-illustration { display: block; width: 100%; height: auto; aspect-ratio: 1; overflow: hidden; flex-shrink: 0; }
+.brand-art-inline { width: min(220px, 48vw); margin: 0 auto 24px; }
+.brand-art-section { display: flex; align-items: center; gap: 32px; }
+.brand-art-section > .brand-illustration { width: min(220px, 28%); }
+.brand-art-section > div { flex: 1; }
+@media (max-width: 639px) {
+  .brand-art-section { flex-direction: column; gap: 8px; }
+  .brand-art-section > .brand-illustration { width: 180px; }
+}

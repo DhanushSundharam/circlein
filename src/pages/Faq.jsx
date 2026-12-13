@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import IllustratedHero from '../components/IllustratedHero';
+import { useState, useEffect } from 'react';
 import { ChevronDown, Smile, CreditCard, ShieldCheck, Car, Briefcase, HelpCircle, FileText, Calendar, Shield, CheckCircle2 } from 'lucide-react';
 import Footer from '../components/Footer';
 import './Faq.css';
@@ -24,7 +25,7 @@ const CATEGORIES = ['All', 'General', 'Pricing', 'Services', 'Safety'];
 const Faq = () => {
   const [lang, setLang] = useState('en');
   const t = T[lang];
-  const [openFaq, setOpenFaq] = useState(null);
+  const [openFaq, setOpenFaq] = useState(0);
   const [activeTab, setActiveTab] = useState('All');
 
   const toggleFaq = (index) => {
@@ -46,20 +47,16 @@ const Faq = () => {
     <div className="faq-page-wrapper pt-24">
       <div className="faq-grid-bg"></div>
       
-      <main style={{ flex: 1, padding: '80px 0 100px' }}>
-        <div className="faq-header">
-          <h1>{t.faqTitle}</h1>
-          <p>
-            {lang === 'en' 
-              ? "These are the most commonly asked questions about CircleInd." 
-              : "CircleInd பற்றிய பொதுவான கேள்விகள்."}
-          </p>
-        </div>
+      <main className="faq-main">
+        <IllustratedHero title={lang === 'en' ? 'A little clarity before you go.' : t.faqTitle}
+          description={lang === 'en' ? 'From your first booking to the journey home. Find answers about our drivers, services, pricing, and safety.' : 'CircleInd பற்றிய பொதுவான கேள்விகள்.'}
+          scene="questions" />
 
         <div className="faq-tabs">
           {CATEGORIES.map(cat => (
             <button 
               key={cat}
+              aria-pressed={activeTab === cat}
               className={`faq-tab ${activeTab === cat ? 'active' : ''}`}
               onClick={() => { setActiveTab(cat); setOpenFaq(null); }}
             >
@@ -85,14 +82,16 @@ const Faq = () => {
                   <Icon size={24} strokeWidth={1.5} />
                 </div>
                 <div className="faq-item-content">
-                  <div 
-                    className="faq-item-header"
-                    onClick={() => toggleFaq(faq.originalIndex)}
-                  >
-                    <h3>{faq.q}</h3>
-                    <ChevronDown size={20} className="faq-chevron" />
-                  </div>
-                  <div className="faq-item-answer">
+                  <h3 className="faq-question">
+                    <button type="button" className="faq-item-header"
+                      aria-expanded={isOpen} aria-controls={`faq-answer-${faq.originalIndex}`}
+                      id={`faq-question-${faq.originalIndex}`} onClick={() => toggleFaq(faq.originalIndex)}>
+                      <span>{faq.q}</span><ChevronDown size={20} className="faq-chevron" aria-hidden="true" />
+                    </button>
+                  </h3>
+                  <div className="faq-item-answer" id={`faq-answer-${faq.originalIndex}`} hidden={!isOpen}
+                    aria-labelledby={`faq-question-${faq.originalIndex}`}>
+
                     <p>{faq.a}</p>
                   </div>
                 </div>
@@ -100,6 +99,7 @@ const Faq = () => {
             );
           })}
         </div>
+        <div className="faq-help-note"><p>Still have a question?</p><a href="/support">Talk to our support team</a></div>
       </main>
 
       <Footer lang={lang} setLang={setLang} />

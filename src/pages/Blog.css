@@ -402,3 +402,6 @@
     gap: 16px;
   }
 }
+
+.blog-index-page { padding-top: 0; }
+.blog-index-page .illustrated-hero { width: min(1120px, 100%); }

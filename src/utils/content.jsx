@@ -101,7 +101,8 @@ export const T = {
     teamTitle: 'Meet the Founders',
     teamMembers: [
       { role: 'Founder & CEO, Gobichettipalayam', name: 'Thiyaaneswaran Thirumoorthy' },
-      { role: 'Co-founder & Head of Driver Operation, Gobichettipalayam', name: 'Thirumoorthy' }
+      { role: 'Co-founder & Head of Driver Operation, Gobichettipalayam', name: 'Thirumoorthy' },
+      { role: 'Backend & Technical Development', name: 'Dhanush S' }
     ],
 
     faqTitle: 'Frequently Asked Questions',
@@ -214,7 +215,8 @@ export const T = {
     teamTitle: 'நிறுவனர்களை சந்தியுங்கள்',
     teamMembers: [
       { role: 'நிறுவனர் & CEO, கோபிசெட்டிபாளையம்', name: 'Thiyaaneswaran Thirumoorthy' },
-      { role: 'இணை நிறுவனர் & ஓட்டுனர் செயல்பாட்டு தலைவர், கோபிசெட்டிபாளையம்', name: 'Thirumoorthy' }
+      { role: 'இணை நிறுவனர் & ஓட்டுனர் செயல்பாட்டு தலைவர், கோபிசெட்டிபாளையம்', name: 'Thirumoorthy' },
+      { role: 'பின்தள மேம்பாடு மற்றும் தொழில்நுட்பப் பணிகள்', name: 'Dhanush S' }
     ],
 
     faqTitle: 'அடிக்கடி கேட்கப்படும் கேள்விகள்',

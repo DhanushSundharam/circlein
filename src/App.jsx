@@ -1,3 +1,5 @@
+import NotFound from './pages/NotFound';
+import SeoMetadata from './components/SeoMetadata';
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
@@ -45,6 +47,7 @@ function AppContent({ user, setUser }) {
 
   return (
     <div className="app-container">
+      <SeoMetadata />
       {showNavbar && <Navbar user={user} setUser={setUser} />}
       <main className="main-content" style={{ padding: 0, height: '100vh' }}>
         <ErrorBoundary>
@@ -61,6 +64,8 @@ function AppContent({ user, setUser }) {
             <Route path="/terms" element={<Terms />} />
             <Route path="/login" element={user ? <Navigate to={`/${user.role}`} /> : <Login setUser={setUser} />} />
             
+            <Route path="*" element={<NotFound />} />
+
             {/* Role-based Routes */}
             <Route path="/customer" element={user?.role === 'customer' ? <CustomerDashboard user={user} setUser={setUser} /> : <Navigate to="/login" />} />
             <Route path="/driver" element={user?.role === 'driver' ? <DriverDashboard user={user} /> : <Navigate to="/login" />} />

@@ -140,3 +140,7 @@
     font-size: 1.05rem;
   }
 }
+
+.support-page-wrapper { background: #fff; }
+.support-container { max-width: 960px; padding-top: 112px; }
+.support-callout { background: #f7f4fc; border-color: #e8dff6; color: #4e3e66; }

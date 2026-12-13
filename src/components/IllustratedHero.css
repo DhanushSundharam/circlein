@@ -1,0 +1,51 @@
+.illustrated-hero {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 128px 0 56px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 64px;
+  text-align: left;
+  position: relative;
+}
+.illustrated-hero-copy { min-width: 0; }
+.illustrated-hero .illustrated-hero-copy h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  color: #252039;
+  margin: 0 0 24px;
+  max-width: 650px;
+}
+.illustrated-hero .illustrated-hero-copy p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: #696477;
+  max-width: 520px;
+  margin: 0;
+}
+.illustrated-hero-art { width: 100%; max-width: 400px; justify-self: end; }
+.illustrated-hero--compact { width: 100%; padding: 8px 0 40px; gap: 32px; grid-template-columns: 1fr 180px; }
+.illustrated-hero--compact .illustrated-hero-copy h1 { font-size: clamp(2rem, 3vw, 3rem); }
+.illustrated-hero--compact .illustrated-hero-art { max-width: 180px; }
+.illustrated-hero .illustrated-hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.illustrated-action { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 12px; background: #6d28d9; color: #fff; font-size: 14px; font-weight: 600; transition: background-color 160ms, transform 160ms; }
+.illustrated-action:hover { background: #5b21b6; color: #fff; transform: translateY(-2px); }
+.illustrated-action:active { transform: translateY(1px); }
+.illustrated-action:focus-visible { outline: 2px solid #6d28d9; outline-offset: 4px; }
+@media (max-width: 767px) {
+  .illustrated-hero { padding: 104px 0 40px; grid-template-columns: 1fr; gap: 8px; text-align: center; }
+  .illustrated-hero .illustrated-hero-copy h1 { font-size: clamp(2.25rem, 9vw, 3.5rem); margin: 0 auto 20px; }
+  .illustrated-hero .illustrated-hero-copy p { margin: 0 auto; font-size: 1rem; }
+  .illustrated-hero-art { max-width: 270px; justify-self: center; }
+  .illustrated-hero--compact { padding: 8px 0 32px; grid-template-columns: 1fr 128px; gap: 16px; text-align: left; }
+  .illustrated-hero--compact .illustrated-hero-copy h1 { font-size: 1.875rem; margin: 0; }
+  .illustrated-hero--compact .illustrated-hero-art { width: 128px; }
+  .illustrated-hero .illustrated-hero-actions { justify-content: center; }
+}
+@media (max-width: 399px) { .illustrated-hero--compact { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .illustrated-action { transition: none; } .illustrated-action:hover, .illustrated-action:active { transform: none; } }

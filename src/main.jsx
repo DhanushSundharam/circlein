@@ -35,6 +35,8 @@ class ErrorBoundary extends React.Component {
   }
 }
 
+document.documentElement.dataset.clientReady = 'true';
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ErrorBoundary>

@@ -1,3 +1,5 @@
+import BrandIllustration from '../components/BrandIllustration';
+import IllustratedHero from '../components/IllustratedHero';
 import React, { useState, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -35,53 +37,41 @@ const WhyUs = () => {
     <div className="why-us-page pt-24">
       
       {/* ── HERO SECTION ── */}
-      <section className="wu-hero">
-        <div className="wu-hero-inner">
-          <h1 className="reveal-up">
-            Explore <span className="highlight-pill yellow">better</span> rides,<br />
-            inspire your next<br />
-            journey <strong>with us</strong>.
-          </h1>
-          <div className="wu-scroll-indicator reveal-up" style={{transitionDelay: '0.2s'}}>
-            Scroll Down
-          </div>
-        </div>
-        <div className="wu-hero-desc reveal-up" style={{transitionDelay: '0.4s'}}>
-          We are a team of drivers, tech innovators, and customer support specialists. Together, we believe that progress only happens when you refuse to play things safe.
-        </div>
-      </section>
+      <IllustratedHero title="A familiar car. A little more peace of mind."
+        description="Travel in your own car with a verified driver. CircleInd brings local services, clear booking, and a helping hand together."
+        scene="trust" />
 
       <main>
         
         {/* ── CUSTOMER SECTION ── */}
         <section className="wu-feature reveal-up">
           <div className="wu-feature-text">
-            <h2>Tomorrow should<br/>be better than <span className="highlight-pill">today</span></h2>
+            <h2>Your journey.<br />Your time back.</h2>
             <p>
-              We are committed to providing the safest, most transparent, and reliable ride experience. Together, we believe that progress only happens when you refuse to play things safe.
+              A meeting to prepare for, a family trip to enjoy, or simply a moment to relax. Travel in the comfort of your own car while a verified driver takes the wheel.
             </p>
-            <Link to="/#home" className="wu-link">
+            <Link to="/services#driver-service" className="wu-link">
               Book a Ride <ArrowRight size={16} />
             </Link>
           </div>
           <div className="wu-feature-img">
-            <img src="/customer_ride.jpg" alt="Happy customer in a premium ride" />
+            <BrandIllustration scene="relax" />
           </div>
         </section>
 
         {/* ── DRIVER SECTION ── */}
         <section className="wu-feature reverse reveal-up">
           <div className="wu-feature-text">
-            <h2>See how we can<br/>help you <span className="highlight-pill" style={{backgroundColor: '#e0f2fe'}}>progress</span></h2>
+            <h2>Local people.<br />A helping hand.</h2>
             <p>
-              Join a community that respects your work and maximizes your earnings. We add a layer of fearless insights and action that allows changemakers to accelerate their progress in areas such as driving, earning, and social growth.
+              CircleInd connects you with local drivers and vehicle-care partners in Gobichettipalayam. From your next journey to regular car care, choose the service that fits your plans.
             </p>
-            <Link to="/#home" className="wu-link">
-              Join as Driver <ArrowRight size={16} />
+            <Link to="/services" className="wu-link">
+              Explore our services <ArrowRight size={16} />
             </Link>
           </div>
           <div className="wu-feature-img">
-            <img src="/professional_driver.jpg" alt="Professional happy driver" />
+            <BrandIllustration scene="partner" />
           </div>
         </section>
 

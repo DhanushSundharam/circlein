@@ -1,0 +1,25 @@
+# CircleInd
+
+> CircleInd connects customers in Gobichettipalayam, Tamil Nadu, India with drivers for their own cars and local vehicle-care services. The canonical website is https://circlein.in/.
+
+## Services and booking
+
+- [Driver hire, vehicle washing and mechanic services](https://circlein.in/services): Service descriptions and booking links.
+- [Driver booking and vehicle-care FAQs](https://circlein.in/faq): Answers about bookings, service availability and payments.
+- [Why choose CircleInd](https://circlein.in/whyus): Information about the service and local partners.
+
+## Company and support
+
+- [CircleInd team](https://circlein.in/team): Leadership, driver operations and technical development.
+- [CircleInd blog](https://circlein.in/blog): Company articles and updates.
+- [CircleInd support](https://circlein.in/support): Booking and account support, email and phone contact details.
+- [Privacy policy](https://circlein.in/privacy): Data collection and handling.
+- [Terms of service](https://circlein.in/terms): Booking, payment and cancellation terms.
+
+## Contact
+
+Email: circleindrive@gmail.com
+Phone: +91 88380 38494
+WhatsApp booking: https://wa.me/918838038494
+
+Service availability, final pricing and booking confirmation depend on the requested service and provider acceptance. Refer to the linked service pages and current policies, or contact support, rather than assuming a guaranteed arrival time, insurance coverage or a universal cancellation fee.

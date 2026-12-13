@@ -1,16 +1,20 @@
-import React from 'react';
-import logoImg from '../assets/logo_transparent.png';
+import PropTypes from 'prop-types';
 
 const Logo = ({ size = 32, className = '' }) => (
   <img 
-    src={logoImg} 
-    alt="CircleIn Logo" 
+    src="/circleind-logo.png"
+    alt="CircleInd logo"
     width={size} 
     height={size} 
     className={className}
     style={{ flexShrink: 0, minWidth: size, minHeight: size, objectFit: 'contain' }}
   />
 );
+
+Logo.propTypes = {
+  size: PropTypes.number,
+  className: PropTypes.string,
+};
 
 export default Logo;
 

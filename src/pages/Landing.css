@@ -149,107 +149,71 @@
   flex: 1 1 0;
   min-width: 0;
   position: relative;
-  min-height: 650px;
+  min-height: 600px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .hero-floating-mockups {
-  position: absolute;
+  position: relative;
   width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
+  max-width: 560px;
+  aspect-ratio: 1 / 1.1;
   pointer-events: none;
 }
 
-.mobile-badges {
-  display: none !important;
-}
+.mobile-badges { display: none !important; }
 
 .hero-phone-mockup {
   position: absolute;
-  width: clamp(300px, 40vw, 550px);
-  object-fit: contain;
-  transition: transform 0.5s ease;
+  display: block;
+  height: auto;
+  overflow: hidden;
 }
 
 .hero-phone-mockup.phone-center {
-  width: clamp(420px, 52vw, 800px);
+  width: 46%;
   left: 50%;
-  top: -40px;
-  transform: translateX(-40%);
+  top: 0;
+  transform: translateX(-50%);
   z-index: 3;
 }
 
 .hero-phone-mockup.phone-left {
-  width: clamp(320px, 42vw, 600px);
-  left: 50%;
-  top: 80px;
-  transform: translateX(-70%) rotate(-10deg);
+  width: 43%;
+  left: 3%;
+  top: 20%;
+  transform: rotate(-7deg);
   z-index: 1;
 }
 
 .hero-phone-mockup.phone-right {
-  width: clamp(320px, 42vw, 600px);
-  left: 50%;
-  top: 80px;
-  transform: translateX(-10%) rotate(10deg);
-  z-index: 1;
+  width: 39%;
+  right: 3%;
+  top: 19%;
+  transform: rotate(9deg);
+  z-index: 2;
 }
 
 @media (max-width: 992px) {
-  .hero-container {
-    flex-direction: column;
-    text-align: center;
-  }
-  .hero-left {
-    align-items: center;
-  }
-  .hero-left .lp-hero-content {
-    text-align: center;
-  }
+  .hero-container { flex-direction: column; text-align: center; }
+  .hero-left { align-items: center; }
+  .hero-left .lp-hero-content { text-align: center; }
   .hero-left .hero-badges-wrapper {
     align-self: center !important;
     justify-content: center;
     flex-wrap: wrap;
   }
   .hero-right {
-    display: flex;
-    min-height: 550px;
-    margin-top: 20px;
+    flex: none;
+    min-height: 0;
+    margin-top: 24px;
     width: 100%;
-    justify-content: center;
-    align-items: flex-start;
   }
-  .desktop-badges {
-    display: none !important;
-  }
-  .mobile-badges {
-    display: flex !important;
-  }
-  .hero-phone-mockup.phone-center {
-    width: clamp(400px, 160vw, 900px);
-    left: 50%;
-    top: 20px;
-    transform: translateX(-50%);
-    z-index: 3;
-  }
-  .hero-phone-mockup.phone-left {
-    width: clamp(300px, 130vw, 750px);
-    left: 50%;
-    top: 120px;
-    transform: translateX(-62%) rotate(-12deg);
-    z-index: 1;
-  }
-  .hero-phone-mockup.phone-right {
-    width: clamp(300px, 130vw, 750px);
-    left: 50%;
-    top: 120px;
-    transform: translateX(-38%) rotate(12deg);
-    z-index: 1;
-  }
+  .hero-floating-mockups { max-width: 480px; aspect-ratio: 1 / 1.16; }
+  .desktop-badges { display: none !important; }
+  .mobile-badges { display: flex !important; }
 }
 
 .hero-arch-bg {
@@ -1330,7 +1294,7 @@
 .wa-pill-sub { font-size: 0.8rem; color: var(--text-secondary); }
 
 .lang-toggle-btn {
-  position: fixed; top: 24px; right: 24px; z-index: 1001;
+  position: fixed; top: 88px; right: 24px; z-index: 999;
   display: inline-flex; align-items: center; gap: 8px;
   background: hsla(0, 0%, 100%, 0.7);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -1440,4 +1404,18 @@
   .lp-cta-title { font-size: 1.75rem; }
   .lp-cta-buttons { flex-direction: column; width: 100%; }
   .lp-cta-buttons .lp-btn { width: 100%; justify-content: center; }
+}
+
+.home-care-heading { display: flex; align-items: center; justify-content: center; gap: 40px; max-width: 960px; margin: 0 auto 40px; }
+.home-care-heading > .brand-illustration { width: 200px; }
+.home-care-heading .lp-section-title { text-align: left; margin: 0; padding: 0; }
+.calendar-note-mascot { position: absolute; width: 156px; top: -116px; right: -6px; pointer-events: none; transform: rotate(-4deg); }
+@media (max-width: 1024px) {
+  .lp-calendar-cta .note-right { margin-top: 64px; }
+  .calendar-note-mascot { width: 128px; top: -100px; right: 0; transform: none; }
+}
+@media (max-width: 639px) {
+  .home-care-heading { gap: 12px; padding: 0 20px; flex-direction: column; }
+  .home-care-heading > .brand-illustration { width: 160px; }
+  .home-care-heading .lp-section-title { text-align: center; }
 }
