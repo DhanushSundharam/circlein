@@ -17,6 +17,7 @@ const Footer = ({ lang, setLang }) => {
           <Link to="/whyus">Why Us</Link>
           <Link to="/terms">Terms of Use</Link>
           <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/delete-account">Delete Account</Link>
           <Link to="/faq">FAQs</Link>
           <Link to="/support">Support</Link>
         </div>

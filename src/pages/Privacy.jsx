@@ -18,11 +18,12 @@ const Privacy = () => {
           <Link to="/support">Support</Link>
           <Link to="/privacy" className="active">Privacy</Link>
           <Link to="/terms">Terms</Link>
+          <Link to="/delete-account">Delete Account</Link>
         </div>
         <IllustratedHero title="Privacy Policy" scene="trust" compact />
 
-        <p><strong>Last updated: 13 December 2026</strong></p>
-        <p><a href="/support#account-deletion">Request account and data deletion</a></p>
+        <p><strong>Last updated: 15 December 2026</strong></p>
+        <p><Link to="/delete-account">Request account and data deletion online</Link></p>
         <h2>1. Introduction</h2>
         <p>
           Welcome to <strong>CircleInd</strong>. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application ("<strong>App</strong>"). Please read this policy carefully. If you do not agree with the terms of this privacy policy, please do not access the application.
@@ -84,7 +85,7 @@ const Privacy = () => {
 
         <section id="account-deletion">
           <h2>5. Account Deletion and Retained Records</h2>
-          <p>In the updated Customer app, open <strong>Profile → Delete Account</strong>, review the consequences, verify their own mobile number and explicitly confirm deletion. If this option is not yet available in your installed version, use the email request below. This closes the entire login identity, including its linked profiles; it is different from unlinking one role. Complete/cancel active bookings and settle pending partner cash first.</p>
+          <p>You can request permanent deletion without opening the mobile app on our <Link to="/delete-account">Delete Account page (circlein.in/delete-account)</Link> using your registered mobile number and MSG91 OTP verification, or inside the updated Customer app via <strong>Profile → Delete Account</strong>. Closing your account deletes the login identity and linked operational roles (Customer, Driver, Station, Mechanic); complete or cancel active bookings and settle pending partner cash first.</p>
           <p>Without access to the app, email <a href="mailto:circleindrive@gmail.com?subject=CircleInd%20account%20deletion%20request">circleindrive@gmail.com</a> with subject <strong>CircleInd account deletion request</strong>, your registered mobile number and the roles you use. You do not need to reinstall. Support verifies ownership before acting. Partners and Admins can use this support route too. <strong>Never send an OTP, password or passkey.</strong></p>
           <p>Deletion removes the Auth account, saved Customer passkey credentials, profile/contact aliases, saved addresses/vehicles, private onboarding/banking fields, account-owned profile/KYC uploads, session/presence records and personal contact/location fields in booking records. Interrupted cleanup is retried. Logout or uninstall does not request account deletion. Backups, provider diagnostics and records outside automated namespaces are handled through verified support and provider retention controls; they are not represented as instantly erased.</p>
           <p><strong>Retained data:</strong> minimal booking/transaction identifiers, amounts, financial/tax/commission/settlement and cancellation ledgers, dispute/legal-hold records, consent evidence and hashed identity/security/rate-limit audit records may remain for the applicable legal requirement or unresolved accounting, fraud-prevention or dispute purpose. Retained IDs/hashes are not necessarily anonymous. Other participants’ own records remain intact. Data should be deleted or irreversibly anonymized when the retained purpose expires. Contact support for the applicable retention basis and period for your records.</p>

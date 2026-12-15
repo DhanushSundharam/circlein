@@ -13,6 +13,7 @@ export const PUBLIC_PAGES = {
   '/support': { title: 'CircleInd Support | Booking Help & Contact Details', label: 'Support', description: 'Contact CircleInd support for help with driver bookings, vehicle washing, payments and your account. Find our email, phone and answers to common questions.', type: 'ContactPage' },
   '/privacy': { title: 'Privacy Policy | CircleInd', label: 'Privacy policy', description: 'Read the CircleInd privacy policy to understand how account, location, booking and device information is collected, used and handled.', type: 'WebPage' },
   '/terms': { title: 'Terms of Service | CircleInd', label: 'Terms of service', description: 'Read the terms for using CircleInd, including account eligibility, bookings, payments, cancellations and responsibilities for drivers and customers.', type: 'WebPage' },
+  '/delete-account': { title: 'Delete Account & Data | CircleInd', label: 'Delete account', description: 'Request permanent CircleInd account deletion via mobile OTP without installing the app, and review what data is erased and retained.', type: 'WebPage' },
 };
 export const PUBLIC_PATHS = [...Object.keys(PUBLIC_PAGES), ...blogs.map((blog) => `/blog/${blog.slug}`)];
 

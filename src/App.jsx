@@ -17,6 +17,7 @@ import BlogPost from './pages/BlogPost';
 import Support from './pages/Support';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import DeleteAccount from './pages/DeleteAccount';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -43,7 +44,7 @@ class ErrorBoundary extends React.Component {
 function AppContent({ user, setUser }) {
   const location = useLocation();
   // Show navbar ONLY on the marketing pages
-  const showNavbar = ['/', '/services', '/team', '/whyus', '/faq', '/blog', '/support', '/privacy', '/terms'].includes(location.pathname) || location.pathname.startsWith('/blog/');
+  const showNavbar = ['/', '/services', '/team', '/whyus', '/faq', '/blog', '/support', '/privacy', '/terms', '/delete-account'].includes(location.pathname) || location.pathname.startsWith('/blog/');
 
   return (
     <div className="app-container">
@@ -62,6 +63,7 @@ function AppContent({ user, setUser }) {
             <Route path="/support" element={<Support />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
+            <Route path="/delete-account" element={<DeleteAccount />} />
             <Route path="/login" element={user ? <Navigate to={`/${user.role}`} /> : <Login setUser={setUser} />} />
             
             <Route path="*" element={<NotFound />} />

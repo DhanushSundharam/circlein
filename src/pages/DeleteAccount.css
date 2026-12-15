@@ -1,0 +1,333 @@
+.delete-account-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 28px;
+  margin: 28px 0 36px;
+  box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.08);
+}
+
+.delete-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.delete-step-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  color: #6b7280;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.delete-step-pill.active {
+  border-color: #8b5cf6;
+  background: #f5f3ff;
+  color: #5b21b6;
+  font-weight: 600;
+}
+
+.delete-step-pill.done {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.delete-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(107, 114, 128, 0.14);
+  flex-shrink: 0;
+}
+
+.delete-step-pill.active .delete-step-num {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.delete-step-pill.done .delete-step-num {
+  background: #059669;
+  color: #ffffff;
+}
+
+.delete-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.delete-field-label {
+  display: block;
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.delete-phone-row {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.delete-phone-row:focus-within {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+}
+
+.delete-phone-prefix {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0 14px;
+  background: #f3f4f6;
+  border-right: 1px solid #e5e7eb;
+  color: #374151;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.delete-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  color: #111827;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  outline: none;
+}
+
+.delete-phone-row .delete-input {
+  border: none;
+  border-radius: 0;
+}
+
+.delete-input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+}
+
+.delete-otp-input {
+  letter-spacing: 0.28em;
+  font-weight: 700;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.delete-helper {
+  font-size: 0.875rem !important;
+  color: #6b7280 !important;
+  margin: 6px 0 0 !important;
+}
+
+.delete-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.delete-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.delete-btn-primary:hover:not(:disabled) {
+  opacity: 0.94;
+}
+
+.delete-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: #b91c1c;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+}
+
+.delete-btn-danger:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.delete-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #374151;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.delete-btn-primary:disabled,
+.delete-btn-danger:disabled,
+.delete-btn-secondary:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.delete-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.delete-alert.error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.delete-alert.info {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  color: #4c1d95;
+}
+
+.delete-alert.success {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.delete-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #fecaca;
+  background: #fffafa;
+  cursor: pointer;
+}
+
+.delete-checkbox-row input[type='checkbox'] {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  accent-color: #b91c1c;
+  flex-shrink: 0;
+}
+
+.delete-checkbox-row span {
+  font-size: 0.95rem;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+.delete-role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+
+.delete-role-box {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #ffffff;
+}
+
+.delete-role-box strong {
+  display: block;
+  color: #111827;
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+}
+
+.delete-role-box p {
+  font-size: 0.9rem !important;
+  color: #4b5563 !important;
+  margin: 0 !important;
+}
+
+.delete-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.delete-table-scroll .legal-table {
+  min-width: 540px;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.delete-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: #f3f4f6;
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: #374151;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 680px) {
+  .delete-account-card {
+    padding: 20px 16px;
+  }
+  .delete-steps {
+    grid-template-columns: 1fr;
+  }
+  .delete-role-grid {
+    grid-template-columns: 1fr;
+  }
+  .legal-container .sub-nav-links {
+    flex-wrap: wrap;
+    row-gap: 12px;
+    gap: 16px;
+  }
+  .legal-container .sub-nav-links a {
+    font-size: 0.98rem;
+    padding-bottom: 10px;
+    margin-bottom: -11px;
+  }
+}

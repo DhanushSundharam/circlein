@@ -12,11 +12,12 @@ import BlogPost from './pages/BlogPost';
 import Support from './pages/Support';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import DeleteAccount from './pages/DeleteAccount';
 import { Routes, Route } from 'react-router-dom';
 import { T } from './utils/content';
 import { renderSeoHead } from './seo/render-head';
 
-const PAGES = { '/': Landing, '/services': Services, '/whyus': WhyUs, '/team': Team, '/faq': Faq, '/blog': BlogList, '/support': Support, '/privacy': Privacy, '/terms': Terms };
+const PAGES = { '/': Landing, '/services': Services, '/whyus': WhyUs, '/team': Team, '/faq': Faq, '/blog': BlogList, '/support': Support, '/privacy': Privacy, '/terms': Terms, '/delete-account': DeleteAccount };
 
 export function renderPage(pathname) {
   const Page = PAGES[pathname];

@@ -18,6 +18,7 @@ const Support = () => {
           <Link to="/support" className="active">Support</Link>
           <Link to="/privacy">Privacy</Link>
           <Link to="/terms">Terms</Link>
+          <Link to="/delete-account">Delete Account</Link>
         </div>
         <IllustratedHero title="A helping hand, right here."
           description="Questions about a booking, your account, or our services? Let’s find the next step together."
@@ -53,7 +54,7 @@ const Support = () => {
 
           <div className="support-faq-item" id="account-deletion">
             <h3>Delete your CircleInd account and associated data</h3>
-            <p>In the updated Customer app, open <strong>Profile → Delete Account</strong>, review all linked-profile consequences, verify your own mobile number and explicitly confirm. Complete/cancel active bookings and settle pending partner cash first. If this option is not available in your installed version, use the email request below.</p>
+            <p>You can delete your CircleInd account directly without installing or opening the app at <Link to="/delete-account">circlein.in/delete-account</Link> using MSG91 SMS OTP verification, or inside the updated Customer app via <strong>Profile → Delete Account</strong>. Complete/cancel active bookings and settle pending partner cash first.</p>
             <p>You can also request deletion without the app: email <a href="mailto:circleindrive@gmail.com?subject=CircleInd%20account%20deletion%20request">circleindrive@gmail.com</a> with subject <strong>CircleInd account deletion request</strong>, your registered number and the roles you use. Support verifies ownership before acting. No reinstall is required. Partners and Admins can use this support route too. <strong>Never send your OTP, password or passkey.</strong></p>
             <p>Deletion removes account/profile/contact data, saved credentials, owned profile/KYC uploads and private onboarding details. Financial/tax, settlement, cancellation, dispute, consent and fraud/security records may be retained for the applicable legal requirement or unresolved purpose. Interrupted cleanup is retried; provider diagnostics, backups and data outside automated namespaces are handled through support/provider retention controls. See the <a href="/privacy#account-deletion">retention and deletion policy</a>. Logging out or uninstalling does not delete your account.</p>
           </div>
