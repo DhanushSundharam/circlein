@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.circleind.circleind",
+      "sha256_cert_fingerprints": [
+        "87:66:4F:F7:41:40:44:D1:27:1A:7F:9F:49:64:95:FC:5D:89:7E:8C:19:C7:26:64:EE:79:D9:F0:F5:FF:C6:49",
+        "0D:1B:EC:C5:49:CB:DC:A5:54:4C:3B:A2:80:22:78:23:77:32:1E:8E:A6:8C:0D:DA:40:A2:C7:05:ED:78:68:4D"
+      ]
+    }
+  }
+]
