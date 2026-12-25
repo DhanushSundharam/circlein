@@ -7,6 +7,7 @@
 }
 
 .legal-container {
+  overflow-wrap: anywhere;
   max-width: 800px;
   margin: 0 auto;
   padding: 80px 24px 100px;
@@ -88,7 +89,8 @@
 }
 
 .legal-container p {
-  font-size: 1.05rem;
+  max-width: 68ch;
+  font-size: 1.125rem;
   color: #4a4a4a;
   line-height: 1.6;
   margin-bottom: 16px;
@@ -100,7 +102,8 @@
 }
 
 .legal-container li {
-  font-size: 1.05rem;
+  max-width: 68ch;
+  font-size: 1.125rem;
   color: #4a4a4a;
   line-height: 1.6;
   margin-bottom: 8px;

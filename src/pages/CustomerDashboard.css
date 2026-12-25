@@ -158,4 +158,4 @@
   border-radius: var(--radius-md); box-shadow: var(--shadow-md);
 }
 .dark-popup .leaflet-popup-tip { background: #fff; }
-.custom-popup-content { padding: 8px; color: var(--text-primary); font-weight: 500; font-family: 'Inter', sans-serif;}
+.custom-popup-content { padding: 8px; color: var(--text-primary); font-weight: 500; }

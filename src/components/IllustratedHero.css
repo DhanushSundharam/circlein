@@ -11,21 +11,21 @@
 }
 .illustrated-hero-copy { min-width: 0; }
 .illustrated-hero .illustrated-hero-copy h1 {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(2.5rem, 4.6vw, 4.5rem);
   font-weight: 600;
   line-height: 1.08;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   color: #252039;
   margin: 0 0 24px;
   max-width: 650px;
 }
 .illustrated-hero .illustrated-hero-copy p {
-  font-family: 'Inter', sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.8;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.6;
   color: #696477;
-  max-width: 520px;
+  max-width: 55ch;
   margin: 0;
 }
 .illustrated-hero-art { width: 100%; max-width: 400px; justify-self: end; }

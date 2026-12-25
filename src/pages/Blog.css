@@ -6,7 +6,6 @@
   min-height: 100vh;
   padding-top: 120px;
   padding-bottom: 120px;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 /* Override ambient backgrounds for blog pages */
@@ -333,7 +332,8 @@
 
 /* Content Area */
 .blog-post-content {
-  max-width: 720px;
+  max-width: 65ch;
+  font-size: 1.1875rem;
 }
 
 .blog-post-content h2 {
@@ -346,7 +346,7 @@
 }
 
 .blog-post-content p {
-  font-size: 1.25rem;
+  font-size: inherit;
   color: #111;
   line-height: 1.7;
   margin-bottom: 32px;
@@ -393,8 +393,8 @@
   .blog-post-content h2 {
     font-size: 1.5rem;
   }
-  .blog-post-content p {
-    font-size: 1.1rem;
+  .blog-post-content {
+    font-size: 1.125rem;
   }
   .blog-post-actions {
     flex-direction: column;

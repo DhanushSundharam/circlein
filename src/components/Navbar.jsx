@@ -119,7 +119,7 @@ const Navbar = ({ user, setUser }) => {
     }}>
       <div className="navbar-container">
         <Link to="/#home" className="navbar-brand" aria-label="CircleInd home" onClick={(event) => onNavigate(event, '/#home')}>
-          <span className="navbar-mark" aria-hidden="true"><Logo size={36} /></span>
+          <span className="navbar-mark" aria-hidden="true"><Logo size={44} /></span>
           <span className="navbar-wordmark">Circle<span>Ind</span></span>
         </Link>
         {!user && <nav className="navbar-links" aria-label="Main navigation">
@@ -130,7 +130,7 @@ const Navbar = ({ user, setUser }) => {
             <button ref={companyButtonRef} type="button"
               className={`nav-link navbar-company-toggle${COMPANY_LINKS.some((link) => isActive(link.href)) ? ' is-active' : ''}`}
               aria-expanded={companyOpen} aria-controls="navbar-company-links" onClick={() => setCompanyOpen(!companyOpen)}>
-              Company <ChevronDown size={14} aria-hidden="true" />
+              Company <ChevronDown size={16} aria-hidden="true" />
             </button>
             <div className="navbar-company-panel" id="navbar-company-links" hidden={!companyOpen}>
               {COMPANY_LINKS.map((link) => <Link key={link.href} to={link.href}
@@ -146,22 +146,22 @@ const Navbar = ({ user, setUser }) => {
         <div className="navbar-actions">
           {user ? <>
             <span className="navbar-user"><User size={18} aria-hidden="true" /><span>{user.name}</span><span className="navbar-role">{user.role}</span></span>
-            <button type="button" className="navbar-logout" onClick={() => { setUser(null); navigate('/login'); }}>
+            <button type="button" className="navbar-logout" aria-label="Log out" onClick={() => { setUser(null); navigate('/login'); }}>
               <LogOut size={18} aria-hidden="true" /><span>Log out</span>
             </button>
           </> : <>
-            <a className="navbar-book" href={BOOKING_URL}><CarFront size={18} aria-hidden="true" /><span>Book a driver</span></a>
+            <a className="navbar-book" href={BOOKING_URL}><CarFront size={20} aria-hidden="true" /><span>Book a driver</span></a>
             <button ref={mobileButtonRef} type="button" className="mobile-menu-toggle"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen} aria-controls="navbar-mobile-links" onClick={() => setMobileOpen(!mobileOpen)}>
-              {mobileOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
+              {mobileOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
             </button>
           </>}
         </div>
       </div>
       {!user && mobileOpen && <nav className="navbar-mobile-panel" id="navbar-mobile-links" aria-label="Mobile navigation">
         <div className="navbar-mobile-links">{MOBILE_LINKS.map((link) => renderLink(link, 'mobile-nav-link'))}</div>
-        <a className="navbar-book navbar-mobile-book" href={BOOKING_URL}><CarFront size={18} aria-hidden="true" />Book a driver</a>
+        <a className="navbar-book navbar-mobile-book" href={BOOKING_URL}><CarFront size={20} aria-hidden="true" />Book a driver</a>
       </nav>}
     </header>
   );

@@ -2,7 +2,6 @@
 .team-page {
   background-color: #fafafa;
   color: #111827;
-  font-family: system-ui, -apple-system, sans-serif;
   min-height: 100vh;
   position: relative;
   overflow: hidden;
@@ -129,10 +128,10 @@
 }
 
 .insta-name {
-  font-family: var(--font-serif, Georgia, serif);
+  font-family: var(--font-display);
   font-size: 1.8rem;
   line-height: 1.1;
-  font-weight: 400;
+  font-weight: 600;
   margin-bottom: 16px;
   position: relative;
   z-index: 2;
@@ -141,7 +140,6 @@
 .bg-black .insta-name { color: #fff; }
 
 .insta-role {
-  font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 1rem;
   line-height: 1.4;
   color: #ffffff;

@@ -16,6 +16,7 @@
 
 .sub-nav-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 24px;
   margin-bottom: 40px;
   border-bottom: 1px solid #eaeaea;
@@ -79,6 +80,7 @@
 }
 
 .support-callout a {
+  overflow-wrap: anywhere;
   color: #2563eb;
   font-weight: 500;
   text-decoration: underline;

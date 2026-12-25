@@ -2,7 +2,6 @@
 .why-us-page {
   background-color: #fcfcfc;
   color: #111;
-  font-family: system-ui, -apple-system, sans-serif;
   min-height: 100vh;
   position: relative;
   overflow: hidden;
@@ -253,7 +252,7 @@
 .why-us-page .reveal-up { opacity: 1; transform: none; transition: none; }
 
 .why-us-page .wu-feature { margin-bottom: 96px; }
-.why-us-page .wu-feature-text h2 { font-family: 'Outfit', sans-serif; font-weight: 600; color: #30283f; font-size: clamp(2rem, 3.5vw, 3.25rem); letter-spacing: -0.04em; }
+.why-us-page .wu-feature-text h2 { font-weight: 600; color: #30283f; font-size: clamp(2rem, 3.5vw, 3.25rem); letter-spacing: -0.015em; }
 .why-us-page .wu-feature-text p { font-size: 16px; line-height: 1.8; color: #696477; }
 .why-us-page .wu-feature-img { max-width: 480px; }
 .why-us-page .wu-link { min-height: 44px; color: #6d28d9; border-color: #d5c8eb; }

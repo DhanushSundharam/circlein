@@ -2,7 +2,6 @@
 .services-page {
   background-color: #fff;
   color: #111827;
-  font-family: system-ui, -apple-system, sans-serif;
 }
 
 /* Services Hero */
@@ -270,7 +269,7 @@
 /* The CircleInd mascot carries each service, with quiet surrounding typography. */
 .services-page .feature-split-section { gap: 64px; margin-bottom: 96px; scroll-margin-top: 96px; }
 .service-illustration { flex: 1; min-width: 0; max-width: 480px; }
-.services-page .feature-text-content h2 { font-family: 'Outfit', sans-serif; font-weight: 600; color: #30283f; letter-spacing: -0.04em; }
+.services-page .feature-text-content h2 { font-weight: 600; color: #30283f; letter-spacing: -0.015em; }
 .services-page .feature-text-content p { color: #696477; font-size: 16px; line-height: 1.8; margin-bottom: 24px; }
 .service-booking-steps { margin: 0 0 28px; padding: 0; list-style: none; counter-reset: booking; }
 .service-booking-steps li { counter-increment: booking; position: relative; padding: 12px 0 12px 44px; border-top: 1px solid #ece9f1; }

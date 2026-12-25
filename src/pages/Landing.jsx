@@ -1,3 +1,4 @@
+import BookingPreview from '../components/BookingPreview';
 import MascotServices from '../components/MascotServices';
 import BrandIllustration from '../components/BrandIllustration';
 import React, { useState, useEffect, useRef } from 'react';
@@ -6,7 +7,7 @@ import {
   Car, MapPin, Clock, ArrowRight, ChevronDown,
   Shield, Star, Phone, CheckCircle, Smile, Navigation, MessageCircle,
   PartyPopper, Briefcase, Users, HeartPulse,
-  Droplets, Wrench, Sparkles, Truck, User, Zap, Wind, Brush, Globe, Bike, Van, Bus,
+  Droplets, Wrench, Sparkles, Truck, User, Zap, Wind, Brush, Bike, Van, Bus,
   ShieldCheck, BadgeCheck, IndianRupee, Gift
 } from 'lucide-react';
 import Logo from '../components/Logo';
@@ -32,13 +33,12 @@ const PILL_COLORS = [
   { bg: '#fce7f3', dot: '#ec4899' }, // Pink
 ];
 const Landing = () => {
-  const [lang, setLang] = useState('en');
   const [activeStep, setActiveStep] = useState(0);
   const [wordIndex, setWordIndex] = useState(0);
   const [scrollY, setScrollY] = useState(0);
+  const [bookingRequestVisible, setBookingRequestVisible] = useState(false);
 
   const whoScrollRef = useRef(null);
-  const whyScrollRef = useRef(null);
 
   useEffect(() => {
     const handleAutoScroll = (ref) => {
@@ -56,7 +56,6 @@ const Landing = () => {
 
     const interval = setInterval(() => {
       handleAutoScroll(whoScrollRef);
-      handleAutoScroll(whyScrollRef);
     }, 3000);
 
     return () => clearInterval(interval);
@@ -76,7 +75,7 @@ const Landing = () => {
     }, 2500);
     return () => clearInterval(interval);
   }, []);
-  const t = T[lang];
+  const t = T.en;
 
   useEffect(() => {
     const observerOptions = {
@@ -94,7 +93,7 @@ const Landing = () => {
       });
     }, observerOptions);
 
-    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    const revealElements = document.querySelectorAll('.reveal-on-scroll, .lp-why-card, .calendar-note-mascot');
     revealElements.forEach(el => observer.observe(el));
 
     return () => observer.disconnect();
@@ -116,17 +115,12 @@ const Landing = () => {
         <div className="lp-blob lp-blob-4" style={{ transform: `translate3d(${scrollY * 0.2}px, ${scrollY * -0.4}px, 0) rotate(${scrollY * -0.02}deg)` }}></div>
         <div className="lp-blob lp-blob-5" style={{ transform: `translate3d(${scrollY * -0.1}px, ${scrollY * 0.3}px, 0) scale(${1 + scrollY * 0.0005})` }}></div>
       </div>
-      <button aria-label="Toggle language" className="lang-toggle-btn" onClick={() => setLang(l => l === 'en' ? 'ta' : 'en')}>
-        <Globe size={16} />
-        {lang === 'en' ? 'தமிழ்' : 'English'}
-      </button>
-
       {/* ── HERO ────────────────────── */}
       <section id="home" className="lp-hero-new">
         <div className="hero-container">
           <div className="hero-left">
             <div className="lp-hero-content reveal-on-scroll">
-              <div className="hero-eyebrow">HIRE VERIFIED DRIVERS</div>
+              <div className="hero-eyebrow">Hire verified drivers</div>
               <h1 className="hero-headline">
                 Your Car <br/>
                 Our Care <br/>
@@ -207,42 +201,7 @@ const Landing = () => {
           
         </div>
 
-        <div className="hero-arch-container">
-          <div className="hero-arch-bg"></div>
-
-
-          <div className="hero-mockup-window floating-element-2">
-            <div className="mockup-header">
-              <span className="dot red"></span>
-              <span className="dot yellow"></span>
-              <span className="dot green"></span>
-              <div className="mockup-url">circleind.in</div>
-            </div>
-            <div className="mockup-body-calendar">
-              <div className="calendar-grid-bg"></div>
-              
-              <div className="sticky-notes-board">
-                <div className="hero-sticky-note note-yellow">
-                  <div className="pushpin red-pin"></div>
-                  <div className="note-text">Tomorrow 5AM:<br/>Airport drop ✈️</div>
-                </div>
-                <div className="hero-sticky-note note-pink">
-                  <div className="pushpin blue-pin"></div>
-                  <div className="note-text">Weekend:<br/>Family trip to Ooty 🌄</div>
-                </div>
-                <div className="hero-sticky-note note-blue">
-                  <div className="pushpin green-pin"></div>
-                  <div className="note-text">Monday:<br/>Daily office commute 🏢</div>
-                </div>
-                <div className="hero-sticky-note note-green">
-                  <div className="pushpin yellow-pin"></div>
-                  <div className="note-text">Next week:<br/>Book car wash 🧽</div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
+        <BookingPreview whatsappBase={`https://wa.me/${WA_NUMBER}`} onRequestVisibilityChange={setBookingRequestVisible} />
       </section>
 
 
@@ -285,23 +244,25 @@ const Landing = () => {
       
 
 
-      <MascotServices lang={lang} />
+      <MascotServices lang="en" />
 
       {/* ── WHY CUSTOMERS LOVE IT ───── */}
-      <section id="why" className="lp-why reveal-on-scroll" aria-label="Why customers love CircleInd">
+      <section id="why" className="lp-why" aria-labelledby="home-why-title">
         <div className="lp-why-inner">
-          <div className="home-care-heading"><BrandIllustration scene="care" /><h2 className="lp-section-title">{t.whyTitle}</h2></div>
-          <div className="lp-why-grid bento-grid" role="list" ref={whyScrollRef}>
-            {t.whyCards.map((c, i) => (
-              <article key={i} className={`lp-why-card bento-${i}`} role="listitem">
-                <div className="bento-content">
-                  <h3 className="lp-why-title">{c.title}</h3>
-                  <p className="lp-why-desc">{c.desc}</p>
+          <h2 id="home-why-title">{t.whyTitle}</h2>
+          <ul className="lp-why-grid" role="list">
+            {t.whyCards.map(({ title, desc, illustration, featured }) => (
+              <li key={title} className={`lp-why-card${featured ? ' lp-why-card--featured' : ''}`}>
+                <div className="lp-why-copy">
+                  <h3 className="lp-why-title">{title}</h3>
+                  <p className="lp-why-desc">{desc}</p>
                 </div>
-                <div className="lp-why-icon bento-icon" aria-hidden="true">{c.icon}</div>
-              </article>
+                <div className={`lp-why-scene lp-why-scene--${illustration}`} aria-hidden="true">
+                  <img src={`/illustrations/circleind-${illustration}.webp`} alt="" loading="lazy" decoding="async" />
+                </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -340,6 +301,9 @@ const Landing = () => {
           <div className="sticky-note note-blue note-center">
             <div className="push-pin"><div className="pin-head pin-blue"></div><div className="pin-shadow"></div></div>
             <div className="sticky-pill-container"><span className="sticky-pill">QUICK START</span></div>
+            <div className="calendar-note-mascot" aria-hidden="true">
+              <img src="/illustrations/circleind-booking.webp" width={630} height={420} alt="" loading="lazy" decoding="async" />
+            </div>
             <h2 className="sticky-title">{t.ctaTitle}</h2>
             <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sticky-action-btn">
               {t.ctaBtn} <ArrowRight size={24} aria-hidden="true" />
@@ -348,7 +312,6 @@ const Landing = () => {
 
           {/* Promise Note - Pink */}
           <div className="sticky-note note-pink note-right">
-            <div className="calendar-note-mascot"><BrandIllustration scene="booking" /></div>
             <div className="push-pin"><div className="pin-head pin-yellow"></div><div className="pin-shadow"></div></div>
             <div className="sticky-pill-container"><span className="sticky-pill pill-dark">THE PROMISE</span></div>
             <p className="sticky-desc text-dark">{t.ctaSub}</p>
@@ -357,10 +320,10 @@ const Landing = () => {
       </section>
 
       {/* ── FOOTER ──────────────────────────────── */}
-      <Footer lang={lang} setLang={setLang} />
+      <Footer />
 
       {/* ── CONCISE WHATSAPP PILL ─── */}
-      <a aria-label="Chat with CircleInd on WhatsApp" href={WA_LINK} target="_blank" rel="noopener noreferrer" className="wa-premium-pill">
+      <a aria-label="Chat with CircleInd on WhatsApp" href={WA_LINK} target="_blank" rel="noopener noreferrer" className={`wa-premium-pill${bookingRequestVisible ? ' wa-premium-pill--suppressed' : ''}`}>
         <div className="wa-pill-icon">
           <svg viewBox="0 0 24 24" fill="white" width="22" height="22">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>

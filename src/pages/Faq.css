@@ -14,7 +14,7 @@
 .faq-item-header:hover { color: #6d28d9; }
 .faq-chevron { flex-shrink: 0; color: #9989af; transition: transform 160ms; }
 .faq-item-row.open .faq-chevron { transform: rotate(180deg); }
-.faq-item-answer p { font-size: 16px; color: #696477; line-height: 1.8; padding: 12px 36px 0 0; margin: 0; }
+.faq-item-answer p { max-width: 65ch; font-size: 1.0625rem; color: #696477; line-height: 1.65; padding: 12px 36px 0 0; margin: 0; }
 .faq-help-note { text-align: center; padding: 40px 24px 0; }
 .faq-help-note p { color: #696477; font-size: 15px; margin-bottom: 8px; }
 .faq-help-note a { display: inline-flex; align-items: center; min-height: 44px; color: #6d28d9; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
@@ -26,6 +26,6 @@
   .faq-item-row { padding: 20px 0; gap: 12px; }
   .faq-icon-wrapper { width: 36px; height: 40px; }
   .faq-item-header { font-size: 16px; gap: 12px; }
-  .faq-item-answer p { padding-right: 0; font-size: 15px; }
+  .faq-item-answer p { padding-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .faq-main * { transition: none; } }

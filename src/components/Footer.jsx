@@ -1,43 +1,38 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import './Footer.css';
 
-const Footer = ({ lang, setLang }) => {
+const Footer = () => {
   const currentYear = new Date().getFullYear();
   const displayYear = currentYear > 2026 ? `2026–${currentYear}` : '2026';
 
   return (
     <footer className="circle-footer" role="contentinfo">
-      <div className="circle-footer-row top-row">
-        <div className="circle-footer-copy">© {displayYear}</div>
-        <div className="circle-footer-links">
-          <Link to="/blog">Blog</Link>
-          <Link to="/team">Our Team</Link>
-          <Link to="/services">Services</Link>
-          <Link to="/whyus">Why Us</Link>
-          <Link to="/terms">Terms of Use</Link>
-          <Link to="/privacy">Privacy Policy</Link>
-          <Link to="/delete-account">Delete Account</Link>
-          <Link to="/faq">FAQs</Link>
-          <Link to="/support">Support</Link>
-        </div>
-      </div>
-      <div className="circle-footer-row bottom-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '24px' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div className="circle-footer-logo" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.75rem', letterSpacing: '-0.02em', margin: 0, display: 'flex', alignItems: 'center' }}>
-            <span style={{ color: '#ffffff', fontWeight: '500' }}>Circle</span><span style={{ color: '#ffffff', fontWeight: '600' }}>Ind</span>
-          </div>
-          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            <a href="#" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', transition: 'transform 0.2s ease' }} onMouseOver={e => e.currentTarget.style.transform = 'scale(1.05)'} onMouseOut={e => e.currentTarget.style.transform = 'scale(1)'}>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" style={{ height: '40px', width: 'auto' }} />
+      <div className="circle-footer-inner">
+        <div className="circle-footer-row">
+          <div className="circle-footer-brand">
+            <div className="circle-footer-logo">CircleInd</div>
+            <a className="circle-footer-store" href="#" target="_blank" rel="noopener noreferrer">
+              <img src="/playstore.svg" alt="Get it on Google Play" width={135} height={40} />
             </a>
           </div>
+          <nav className="circle-footer-links" aria-label="Footer navigation">
+            <Link to="/services">Services</Link>
+            <Link to="/whyus">Why Us</Link>
+            <Link to="/team">Our Team</Link>
+            <Link to="/blog">Blog</Link>
+            <Link to="/faq">FAQs</Link>
+            <Link to="/support">Support</Link>
+            <Link to="/terms">Terms of Use</Link>
+            <Link to="/privacy">Privacy Policy</Link>
+            <Link to="/delete-account">Delete Account</Link>
+          </nav>
+          <div className="circle-footer-contact">
+            <strong>Contact us</strong>
+            <a href="tel:+918838038494">+91 8838038494</a>
+            <a href="mailto:circleindrive@gmail.com">circleindrive@gmail.com</a>
+          </div>
         </div>
-        <div className="circle-footer-contact" style={{ display: 'flex', flexDirection: 'column', gap: '8px', color: '#fff', fontSize: '0.9rem', textAlign: 'right' }}>
-          <div style={{ fontWeight: '500', color: '#fff', marginBottom: '4px' }}>Contact Us</div>
-          <a href="tel:+918838038494" style={{ color: 'inherit', textDecoration: 'none' }}>+91 8838038494</a>
-          <a href="mailto:circleindrive@gmail.com" style={{ color: 'inherit', textDecoration: 'none' }}>circleindrive@gmail.com</a>
-        </div>
+        <p className="circle-footer-copy">© {displayYear} CircleInd</p>
       </div>
     </footer>
   );

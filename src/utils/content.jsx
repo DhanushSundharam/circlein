@@ -41,12 +41,12 @@ export const T = {
 
     whyTitle: 'Why customers love CircleInd',
     whyCards: [
-      { icon: <Shield size={24}/>, title: 'Verified & Safe', desc: 'Every driver is background-checked, licensed, and reviewed by real customers before joining.' },
-      { icon: <Star size={24}/>, title: 'Rated by Real Users', desc: 'Read honest reviews from other customers. You choose the driver you trust.' },
-      { icon: <Car size={24}/>, title: 'Your Own Car', desc: 'No stranger\'s car. You travel in the comfort and safety of your own vehicle.' },
-      { icon: <Phone size={24}/>, title: 'Easy Booking', desc: 'Book a driver in under a minute. See their location on the map in real time.' },
-      { icon: <Navigation size={24}/>, title: 'Track Live', desc: 'Watch your driver approach on the live map. Know exactly when they arrive.' },
-      { icon: <Smile size={24}/>, title: 'Stress-Free Rides', desc: 'Sit back and relax. Let someone else handle the traffic, parking, and directions.' },
+      { title: 'Verified & Safe', desc: 'Every driver is background-checked, licensed, and reviewed by real customers before joining.', illustration: 'verified' },
+      { title: 'Rated by Real Users', desc: 'Read honest reviews from other customers. You choose the driver you trust.', illustration: 'reviews' },
+      { title: 'Your Own Car', desc: 'No stranger\'s car. You travel in the comfort and safety of your own vehicle.', illustration: 'own-car' },
+      { title: 'Easy Booking', desc: 'Book a driver in under a minute. See their location on the map in real time.', illustration: 'booking' },
+      { title: 'Track Live', desc: 'Watch your driver approach on the live map. Know exactly when they arrive.', illustration: 'live-tracking', featured: true },
+      { title: 'Stress-Free Rides', desc: 'Sit back and relax. Let someone else handle the traffic, parking, and directions.', illustration: 'relax', featured: true },
     ],
 
     ctaTitle: 'Ready to try it?',
