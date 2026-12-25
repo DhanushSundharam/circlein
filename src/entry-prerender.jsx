@@ -3,6 +3,8 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Landing from './pages/Landing';
+import ServiceDetail from './pages/ServiceDetail';
+import { services } from './data/services';
 import Services from './pages/Services';
 import WhyUs from './pages/WhyUs';
 import Team from './pages/Team';
@@ -20,7 +22,7 @@ import { renderSeoHead } from './seo/render-head';
 const PAGES = { '/': Landing, '/services': Services, '/whyus': WhyUs, '/team': Team, '/faq': Faq, '/blog': BlogList, '/support': Support, '/privacy': Privacy, '/terms': Terms, '/delete-account': DeleteAccount };
 
 export function renderPage(pathname) {
-  const Page = PAGES[pathname];
+  const Page = Object.hasOwn(services, pathname) ? ServiceDetail : PAGES[pathname];
   const html = renderToString(
     <StaticRouter location={pathname}>
       <div className="app-container">

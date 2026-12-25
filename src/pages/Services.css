@@ -291,3 +291,10 @@
 .service-details li { padding: 12px 0; border-top: 1px solid #ece9f1; }
 .service-details strong { display: block; color: #30283f; font-size: 15px; }
 .service-details span { display: block; color: #696477; font-size: 14px; line-height: 1.7; }
+
+.service-guide { width: min(68ch, 100% - 40px); margin: 0 auto 80px; }
+.service-guide h2 { font-size: clamp(1.6rem, 3vw, 2rem); margin-bottom: 20px; }
+.service-guide h3 { font-size: 1.125rem; margin-bottom: 6px; }
+.service-guide nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.service-guide a, .service-detail-link { color: #6023b6; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
+.service-detail-link { display: block; margin-bottom: 20px; }

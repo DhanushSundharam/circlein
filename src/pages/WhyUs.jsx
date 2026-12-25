@@ -50,7 +50,7 @@ const WhyUs = () => {
             <p>
               A meeting to prepare for, a family trip to enjoy, or simply a moment to relax. Travel in the comfort of your own car while a verified driver takes the wheel.
             </p>
-            <Link to="/services#driver-service" className="wu-link">
+            <Link to="/services/driver-hire" className="wu-link">
               Book a Ride <ArrowRight size={16} />
             </Link>
           </div>

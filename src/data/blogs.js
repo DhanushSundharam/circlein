@@ -27,7 +27,7 @@ export const blogs = [
 
       <h2 id="next">What's next</h2>
       <p>We are continuing to refine our evaluation metrics. Over the next quarter, we will publish a detailed transparency report outlining our exact rejection rates and the most common failure points in our driving simulator. Our commitment to your safety remains absolute.</p>
-      <p>Explore <a href="/services#driver-service">CircleInd driver-hire services</a>, read our <a href="/faq">driver booking frequently asked questions</a>, or <a href="/support">contact CircleInd support</a> for help with your booking.</p>
+      <p>Explore <a href="/services/driver-hire">CircleInd driver-hire services</a>, read our <a href="/faq">driver booking frequently asked questions</a>, or <a href="/support">contact CircleInd support</a> for help with your booking.</p>
     `
   }
 ];

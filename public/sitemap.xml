@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://circlein.in/</loc></url>
   <url><loc>https://circlein.in/services</loc></url>
+  <url><loc>https://circlein.in/services/driver-hire</loc></url>
+  <url><loc>https://circlein.in/services/car-wash</loc></url>
+  <url><loc>https://circlein.in/services/mechanic</loc></url>
   <url><loc>https://circlein.in/whyus</loc></url>
   <url><loc>https://circlein.in/team</loc></url>
   <url><loc>https://circlein.in/faq</loc></url>

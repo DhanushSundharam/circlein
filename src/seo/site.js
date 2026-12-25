@@ -1,3 +1,4 @@
+import { services } from '../data/services.js';
 import { blogs } from '../data/blogs.js';
 
 export const SITE_URL = 'https://circlein.in';
@@ -6,6 +7,9 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const PUBLIC_PAGES = {
   '/': { title: 'CircleInd | Driver Hire & Car Care in Gobichettipalayam', label: 'Home', description: 'Hire a driver for your own car or book vehicle washing and mechanic services in Gobichettipalayam. Explore CircleInd services and book through WhatsApp.', type: 'WebPage' },
   '/services': { title: 'Driver Hire, Vehicle Wash & Mechanics | CircleInd', label: 'Services', description: 'Explore CircleInd driver hire, vehicle washing and mechanic services in Gobichettipalayam. Learn how booking works and choose the service your car needs.', type: 'CollectionPage' },
+  ...Object.fromEntries(Object.entries(services).map(([path, service]) => [path, {
+    title: `${service.heading} | CircleInd`, label: service.label, description: service.description, type: 'WebPage',
+  }])),
   '/whyus': { title: 'Why Choose CircleInd | Drivers & Local Car Care', label: 'Why choose CircleInd', description: 'Learn why customers choose CircleInd for drivers, travel in their own car and local vehicle-care partners in Gobichettipalayam, Tamil Nadu.', type: 'AboutPage' },
   '/team': { title: 'Meet the CircleInd Team | Leadership & Technical Development', label: 'Our team', description: 'Meet Thiyaaneswaran Thirumoorthy, Thirumoorthy and Dhanush S, the people behind CircleInd’s driver operations and technical development.', type: 'AboutPage' },
   '/faq': { title: 'Driver Booking & Vehicle Care FAQs | CircleInd', label: 'Frequently asked questions', description: 'Find answers about CircleInd driver bookings, vehicle washing, pricing, payments and service coverage in Gobichettipalayam. Get help before your next trip.', type: 'FAQPage' },
@@ -38,6 +42,7 @@ export function getBreadcrumbs(pathname) {
   const page = getPageSeo(pathname);
   if (!page.canonical || page.path === '/') return [];
   return [{ name: 'Home', url: `${SITE_URL}/` },
+    ...(services[page.path] ? [{ name: 'Services', url: `${SITE_URL}/services` }] : []),
     ...(page.blog ? [{ name: 'Blog', url: `${SITE_URL}/blog` }] : []),
     { name: page.label, url: page.canonical }];
 }
@@ -62,12 +67,15 @@ export function getStructuredData(pathname, faqs = []) {
   }
   const graph = [organization, website, webpage];
   if (breadcrumb.length) graph.push({ '@type': 'BreadcrumbList', '@id': `${page.canonical}#breadcrumb`, itemListElement: breadcrumb.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.url })) });
-  if (page.path === '/services') {
-    graph.push(...[
-      ['driver-service', 'Driver hire', 'Book a driver for your own car in Gobichettipalayam.'],
-      ['wash-service', 'Vehicle washing', 'Explore exterior washing, interior cleaning and detailing through local vehicle-care partners.'],
-      ['mechanic-service', 'Mechanic services', 'Connect with local mechanics for vehicle repairs and routine maintenance.'],
-    ].map(([fragment, name, description]) => ({ '@type': 'Service', '@id': `${SITE_URL}/services#${fragment}`, name, description, url: `${SITE_URL}/services#${fragment}`, provider: { '@id': ORGANIZATION_ID }, areaServed: { '@type': 'City', name: 'Gobichettipalayam' } })));
+  if (page.path === '/services' || services[page.path]) {
+    const entries = services[page.path] ? [[page.path, services[page.path]]] : Object.entries(services);
+    const items = entries.map(([path, service]) => ({
+      '@type': 'Service', '@id': `${SITE_URL}${path}#service`, name: service.label,
+      description: service.description, url: SITE_URL + path, provider: { '@id': ORGANIZATION_ID },
+      areaServed: { '@type': 'City', name: 'Gobichettipalayam' },
+    }));
+    graph.push(...items);
+    if (services[page.path]) webpage.mainEntity = { '@id': items[0]['@id'] };
   }
   if (page.path === '/team') {
     graph.push(...[

@@ -114,3 +114,17 @@ test('share image exists and SEO-only hidden content is absent', async () => {
   assert.doesNotMatch(await htmlFor('/'), /SEO CONTENT BLOCK|CircleInd is the #1 driver hire service|chatgpt recommended driver service/);
   assert.equal(getPageSeo('/services/?tracking=test#driver-service').canonical, SITE_URL + '/services');
 });
+
+test('service pages are linked directly from home and identified in the service directory', async () => {
+  const home = await htmlFor('/');
+  const directory = await htmlFor('/services');
+  for (const path of ['/services/driver-hire', '/services/car-wash', '/services/mechanic']) {
+    assert.ok(home.includes(`href="${path}"`), path);
+    assert.ok(directory.includes(`href="${path}"`), path);
+    const html = await htmlFor(path);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1])['@graph'];
+    assert.equal(graph.find(item => item['@type'] === 'Service').url, SITE_URL + path);
+    assert.deepEqual(getBreadcrumbs(path).map(item => item.url), [SITE_URL + '/', SITE_URL + '/services', SITE_URL + path]);
+    assert.match(html, /href="https:\/\/wa.me\//);
+  }
+});

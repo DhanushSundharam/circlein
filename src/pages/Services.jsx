@@ -31,7 +31,7 @@ const Services = () => {
   return (
     <div className="services-page pt-24">
       {/* ── HERO SECTION ────────────── */}
-      <IllustratedHero title="Your car. Our helping hands."
+      <IllustratedHero title="Driver hire and car care"
         description="A driver for your next trip. A fresh wash for your car. A mechanic when you need one. Explore CircleInd services in Gobichettipalayam."
         scene="journey">
         <div className="illustrated-hero-actions"><a className="illustrated-action" href="#driver-service">Explore our services</a></div>
@@ -42,10 +42,11 @@ const Services = () => {
         {/* ── FEATURE 1: HOW IT WORKS (DRIVER) ────────────── */}
         <section id="driver-service" className="feature-split-section reveal-on-scroll">
           <div className="feature-text-content">
-            <h2>{t.howTitle}</h2>
+            <h2>Hire a driver</h2>
             <p>Tell us where your car is and how long you need a driver. We will connect you with a <Link to="/whyus">verified professional</Link> for your journey.</p>
             <p>Our philosophy is simple: provide safe, stress-free rides in the comfort of your own vehicle.</p>
             <ol className="service-booking-steps">{t.steps.map((step, index) => <li key={index}><strong>{step.title}</strong><span>{step.desc}</span></li>)}</ol>
+            <Link className="service-detail-link" to="/services/driver-hire">Driver hire and pickup details</Link>
             <a className="illustrated-action" href={WA_LINK} target="_blank" rel="noopener noreferrer">Book a driver</a>
           </div>
           
@@ -55,10 +56,11 @@ const Services = () => {
         {/* ── FEATURE 2: PREMIUM CAR WASH ────────────── */}
         <section id="wash-service" className="feature-split-section reverse reveal-on-scroll">
           <div className="feature-text-content">
-            <h2>{t.washTitle}</h2>
+            <h2>Car wash</h2>
             <p>{t.washSub}</p>
             <ul className="service-details">{t.washCards.map((card, index) => <li key={index}><strong>{card.title}</strong><span>{card.desc}</span></li>)}</ul>
             <div className="services-cta-wrap feature-cta-wrap">
+              <Link className="service-detail-link" to="/services/car-wash">Compare car wash options</Link>
               <a
                 href={WA_WASH_LINK}
                 target="_blank"
@@ -78,10 +80,11 @@ const Services = () => {
         {/* ── FEATURE 3: MECHANIC SERVICES ────────────── */}
         <section id="mechanic-service" className="feature-split-section reveal-on-scroll">
           <div className="feature-text-content">
-            <h2>{t.mechanicTitle}</h2>
+            <h2>Mechanic services</h2>
             <p>{t.mechanicSub}</p>
             <ul className="service-details">{t.mechanicCards.map((card, index) => <li key={index}><strong>{card.title}</strong><span>{card.desc}</span></li>)}</ul>
             <div className="services-cta-wrap feature-cta-wrap">
+              <Link className="service-detail-link" to="/services/mechanic">How to request a mechanic</Link>
               <a
                 href={WA_MECHANIC_LINK}
                 target="_blank"
